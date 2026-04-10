@@ -8,8 +8,9 @@ const Song = ({song, playFunction}) => {
         <button onClick={playFunction}>Play</button>
         <p>Appears on the following playlists:</p>
         <ul>
-            {song.appearsOn.map((playlist) => (
-                <li>{playlist}</li>
+            {/* map has a secondary parameter index, that can be used or ignored. here we are using it to create an index */}
+            {song.appearsOn.map((playlist, index) => (
+                <li key={index}>{playlist}</li>
             ))}
         </ul>
     </>
